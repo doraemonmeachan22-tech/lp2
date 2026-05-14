@@ -1,0 +1,98 @@
+5.    Develop an elementary chatbot for any suitable customer interaction application.
+
+
+
+import tkinter as tk
+from tkinter import scrolledtext
+
+# Function to send message
+def send_message():
+
+    # Get user message
+    user_message = entry.get()
+
+    # If message box is empty
+    if user_message == "":
+        return
+
+    # Show user message in chat area
+    chat_area.insert(tk.END, "You: " + user_message + "\n")
+
+    # Convert message to lowercase
+    msg = user_message.lower()
+
+    # Chatbot replies using if-else
+    if "hello" in msg or "hi" in msg:
+        bot_reply = "Hello! Welcome to Customer Support."
+
+    elif "product" in msg:
+        bot_reply = "We sell laptops, mobiles, and accessories."
+
+    elif "price" in msg:
+        bot_reply = "Prices start from Rs. 10,000."
+
+    elif "delivery" in msg:
+        bot_reply = "Delivery takes 3 to 5 working days."
+
+    elif "payment" in msg:
+        bot_reply = "We accept UPI, cards, and net banking."
+
+    elif "return" in msg:
+        bot_reply = "Return policy is available within 7 days."
+
+    elif "contact" in msg:
+        bot_reply = "You can contact us at 9876543210."
+
+    elif "bye" in msg:
+        bot_reply = "Thank you for visiting. Have a nice day!"
+
+    else:
+        bot_reply = "Sorry, I did not understand your question."
+
+    # Show bot reply
+    chat_area.insert(tk.END, "Bot: " + bot_reply + "\n\n")
+
+    # Clear entry box
+    entry.delete(0, tk.END)
+
+# Main window
+root = tk.Tk()
+
+# Window title
+root.title("Customer Support Chatbot")
+
+# Window size
+root.geometry("500x500")
+
+# Heading label
+title_label = tk.Label(root,
+                       text="Customer Interaction Chatbot",
+                       font=("Arial", 16, "bold"))
+
+title_label.pack(pady=10)
+
+# Chat display area
+chat_area = scrolledtext.ScrolledText(root,
+                                      width=55,
+                                      height=20,
+                                      font=("Arial", 11))
+
+chat_area.pack(pady=10)
+
+# Input box
+entry = tk.Entry(root,
+                 width=40,
+                 font=("Arial", 12))
+
+entry.pack(side=tk.LEFT, padx=10, pady=10)
+
+# Send button
+send_button = tk.Button(root,
+                        text="Send",
+                        font=("Arial", 12),
+                        command=send_message)
+
+send_button.pack(side=tk.LEFT, padx=5)
+
+# Run window
+root.mainloop()

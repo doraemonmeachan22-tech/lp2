@@ -1,0 +1,49 @@
+Apex classes:
+public class BookManagementController {
+    public String bookTitle {get; set;}
+    public String bookAuthor {get; set;}
+    public Integer publicationYear {get; set;}
+    public List<Book__c> bookList {get; set;}
+    public BookManagementController(
+        ApexPages.StandardController controller
+    ) {
+        bookList = [
+            SELECT Id, Name, Author__c, Publication_Year__c
+            FROM Book__c
+        ];
+    }
+    public PageReference createBook() {
+        Book__c b = new Book__c();
+        b.Name = bookTitle;
+        b.Author__c = bookAuthor;
+        b.Publication_Year__c = publicationYear;
+        insert b;
+        bookList = [
+            SELECT Id, Name, Author__c, Publication_Year__c
+            FROM Book__c
+        ];
+        return null;
+    }
+}
+Visualforce page:
+<apex:page standardController="Book__c"
+           extensions="BookManagementController">
+    <apex:form>
+ <apex:pageBlock>
+ <apex:inputText value="{!bookTitle}"
+                            label="Title"/>
+            <apex:inputText value="{!bookAuthor}"
+                            label="Author"/>
+            <apex:inputText value="{!publicationYear}"
+                            label="Publication Year"/>
+            <apex:commandButton value="Create"
+                                action="{!createBook}"/>
+            <apex:pageBlockTable value="{!bookList}"
+                                 var="b">
+                <apex:column value="{!b.Name}"/>
+                <apex:column value="{!b.Author__c}"/>
+                <apex:column value="{!b.Publication_Year__c}"/>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

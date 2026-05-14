@@ -1,0 +1,49 @@
+Apex class:
+public class StudentManagementController {
+    public String studentName {get; set;}
+    public Integer studentAge {get; set;}
+    public String studentGrade {get; set;}
+    public List<Student__c> studentList {get; set;}
+    // Constructor
+    public StudentManagementController(ApexPages.StandardController controller) {
+        studentList = [
+            SELECT Id, Name, Age__c, Grade__c
+            FROM Student__c
+        ];
+    }
+    // Create Student
+    public PageReference createStudent() {
+        Student__c s = new Student__c();
+        s.Name = studentName;
+        s.Age__c = studentAge;
+        s.Grade__c = studentGrade;
+        insert s;
+        studentList = [
+            SELECT Id, Name, Age__c, Grade__c
+            FROM Student__c
+        ];
+        return null;
+    }
+}
+visualforce pages
+< apex:page standardController="Student__c"
+           extensions="StudentManagementController">
+    <apex:form >
+        <apex:pageBlock >
+            <apex:inputText value="{!studentName}"
+                            label="Name"/>
+<apex:inputText value="{!studentAge}"
+                            label="Age"/>
+            <apex:inputText value="{!studentGrade}"
+                            label="Grade"/>
+            <apex:commandButton value="Create"
+                                action="{!createStudent}"/>
+            <apex:pageBlockTable value="{!studentList}"
+                                 var="s">
+                <apex:column value="{!s.Name}"/>
+                <apex:column value="{!s.Age__c}"/>
+                <apex:column value="{!s.Grade__c}"/>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

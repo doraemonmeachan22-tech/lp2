@@ -1,0 +1,47 @@
+#include <iostream> 
+#include <vector> 
+using namespace std; 
+bool solve(int row, int n, vector<int> &board, 
+           vector<bool> &cols, 
+           vector<bool> &diag1, 
+           vector<bool> &diag2) { 
+    // If all queens are placed 
+    if (row == n) { 
+        cout << "Solu on: "; 
+        for (int i = 0; i < n; i++) 
+            cout << board[i] << " "; 
+        cout << endl; 
+        return true; 
+    } 
+    for (int col = 0; col < n; col++) { 
+        // Check if safe 
+        if (!cols[col] && !diag1[row + col] && !diag2[row - col + n - 1]) { 
+            // Place queen 
+            board[row] = col; 
+            cols[col] = true; 
+            diag1[row + col] = true; 
+            diag2[row - col + n - 1] = true; 
+            // Recur for next row 
+            if (solve(row + 1, n, board, cols, diag1, diag2)) 
+                return true; 
+            // Backtrack 
+            board[row] = -1; 
+            cols[col] = false; 
+            diag1[row + col] = false; 
+            diag2[row - col + n - 1] = false; 
+        } 
+    } 
+    return false; 
+} 
+int main() { 
+    int n; 
+    cout << "Enter number of queens: "; 
+    cin >> n; 
+    vector<int> board(n, -1); 
+    vector<bool> cols(n, false); 
+    vector<bool> diag1(2 * n, false); 
+    vector<bool> diag2(2 * n, false); 
+    if (!solve(0, n, board, cols, diag1, diag2)) 
+        cout << "No solu on exists" << endl; 
+    return 0; 
+}
